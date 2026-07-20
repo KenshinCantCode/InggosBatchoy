@@ -154,7 +154,15 @@ a {
 .hero-text {
   max-width: 42rem;
   margin: 1.5rem auto 2.5rem;
-  font-size: 1.05rem;
+  font-size: 1.5rem;
+  line-height: 1.9;
+  color: #ede3d8;
+}
+
+.hero-text2 {
+  max-width: 40rem;
+  margin: 1.2rem auto 2.5rem;
+  font-size: 2rem;
   line-height: 1.9;
   color: #ede3d8;
 }
@@ -280,26 +288,109 @@ a {
   color: rgba(255, 255, 255, 0.74);
 }
 
-.story-content {
+.story-content,
+.history-content,
+.pioneers-content {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   gap: 2rem;
   align-items: center;
 }
 
-.story-text p {
+.story-text p,
+.history-content .story-text p,
+.pioneer-card p {
   color: rgba(255, 255, 255, 0.78);
   line-height: 1.9;
   margin-bottom: 1.4rem;
 }
 
-.story-visual {
-    min-height: 420px;
+.history-visual,
+.pioneers-visual {
+  min-height: 420px;
   border-radius: 32px;
-  background-image: linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.18)), url('img3.jpg');
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.45);
+}
+
+.history-visual {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+}
+
+.award-card {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 2rem;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+.award-card img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+.award-label {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.award-copy h3 {
+  margin: 0;
+  font-size: 2rem;
+  color: #f7e2b1;
+}
+
+.award-copy p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.6;
+}
+
+.pioneers-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.pioneer-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  padding: 1.75rem;
+}
+
+.pioneer-card span {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.pioneer-card h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #f7e2b1;
+}
+
+.pioneers-visual {
+  background-image: url('img5.jpg');
   background-size: cover;
   background-position: center;
-  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.45);
 }
 
 .section-order {
@@ -567,3 +658,4 @@ a {
     min-height: 200px;
   }
 }
+
