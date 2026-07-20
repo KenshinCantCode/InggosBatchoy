@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin | Inggo's Batchoy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-page">
+  <main class="admin-shell">
+    <header class="admin-header">
+      <div>
+        <span class="section-label">Admin Panel</span>
+        <h1>Update the story and menu</h1>
+      </div>
+      <a class="btn btn-secondary" href="/">View Website</a>
+    </header>
+
+    <form id="content-form" class="admin-form">
+      <section class="card-panel">
+        <h2>Story</h2>
+        <label>
+          Story title
+          <input id="storyTitle" name="storyTitle" type="text" placeholder="Enter a title" />
+        </label>
+        <label>
+          Story paragraphs
+          <textarea id="storyParagraphs" name="storyParagraphs" rows="8" placeholder="Put each paragraph on a new line"></textarea>
+        </label>
+      </section>
+
+      <section class="card-panel">
+        <h2>Menu items</h2>
+        <div class="menu-editor-grid">
+          <div class="menu-block">
+            <label>Tag<input id="menuTag1" type="text" /></label>
+            <label>Title<input id="menuTitle1" type="text" /></label>
+            <label>Description<input id="menuDescription1" type="text" /></label>
+            <label>Pricing<input id="menuPrice1" type="text" /></label>
+          </div>
+          <div class="menu-block">
+            <label>Tag<input id="menuTag2" type="text" /></label>
+            <label>Title<input id="menuTitle2" type="text" /></label>
+            <label>Description<input id="menuDescription2" type="text" /></label>
+            <label>Pricing<input id="menuPrice2" type="text" /></label>
+          </div>
+          <div class="menu-block">
+            <label>Tag<input id="menuTag3" type="text" /></label>
+            <label>Title<input id="menuTitle3" type="text" /></label>
+            <label>Description<input id="menuDescription3" type="text" /></label>
+            <label>Pricing<input id="menuPrice3" type="text" /></label>
+          </div>
+        </div>
+      </section>
+
+      <button class="btn btn-primary" type="submit">Save changes</button>
+      <p id="status" class="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById('content-form');
+    const status = document.getElementById('status');
+
+    async function loadContent() {
+      try {
+        const response = await fetch('/api/content');
+        const data = await response.json();
+
+        document.getElementById('storyTitle').value = data.storyTitle || '';
+        document.getElementById('storyParagraphs').value = (data.storyParagraphs || []).join('\n\n');
+
+        const menuItems = data.menuItems || [];
+        menuItems.forEach((item, index) => {
+          const slot = index + 1;
+          document.getElementById(`menuTag${slot}`).value = item.tag || '';
+          document.getElementById(`menuTitle${slot}`).value = item.title || '';
+          document.getElementById(`menuDescription${slot}`).value = item.description || '';
+          document.getElementById(`menuPrice${slot}`).value = item.price || '';
+        });
+      } catch (error) {
+        status.textContent = 'Unable to load content right now.';
+      }
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const payload = {
+        storyTitle: document.getElementById('storyTitle').value,
+        storyParagraphs: document.getElementById('storyParagraphs').value
+          .split(/\n\s*\n/)
+          .map((paragraph) => paragraph.trim())
+          .filter(Boolean),
+        menuItems: [1, 2, 3].map((slot) => ({
+          tag: document.getElementById(`menuTag${slot}`).value,
+          title: document.getElementById(`menuTitle${slot}`).value,
+          description: document.getElementById(`menuDescription${slot}`).value,
+          price: document.getElementById(`menuPrice${slot}`).value
+        })).filter((item) => item.tag || item.title || item.description || item.price)
+      };
+
+      status.textContent = 'Saving...';
+
+      try {
+        const response = await fetch('/api/content', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        if (result.success) {
+          status.textContent = 'Content updated successfully.';
+        } else {
+          status.textContent = result.message || 'Unable to save changes.';
+        }
+      } catch (error) {
+        status.textContent = 'Unable to save changes.';
+      }
+    });
+
+    loadContent();
+  </script>
+</body>
+</html>

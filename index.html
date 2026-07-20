@@ -27,8 +27,8 @@
     <section id="home" class="hero">
       <div class="hero-copy">
         <h1>Inggo's Batchoy</h1>
-        <p class="hero-text2">Ang ginsuguran, where it all began</p>
-        <p class="hero-text">SINCE 1920</p>
+        <p class="hero-text2">A heritage of comfort, flavor, and La Paz tradition.</p>
+        <p class="hero-text">Since 1920, every bowl has carried the warmth of home and the pride of generations.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#order">Order Now</a>
         </div>
@@ -42,43 +42,15 @@
         <span class="section-label">Menu</span>
         <h2>Featured Bowls</h2>
       </div>
-      <div class="cards-grid">
-        <article class="menu-card">
-          <span class="card-tag">Signature</span>
-          <h3>Pork Batchoy</h3>
-          <p>Meko/Miswa/Biho/Sotanghon</p>
-          <p style="margin: 0.8rem 0 0; font-size: 0.9rem;">
-            Special ₱80 | Super ₱100 | Extra ₱120 | Grande ₱140
-          </p>
-        </article>
-        <article class="menu-card">
-          <span class="card-tag">Premium</span>
-          <h3>Beef Batchoy</h3>
-          <p>Meko/Miswa/Biho/Sotanghon</p>
-          <p style="margin: 0.8rem 0 0; font-size: 0.9rem;">
-            Special ₱100 | Super ₱120 | Extra ₱140 | Grande ₱150
-          </p>
-        </article>
-        <article class="menu-card">
-          <span class="card-tag">Add-Ons</span>
-          <h3>Extra Toppings</h3>
-          <p>Fresh Egg ₱15 | Extra Garlic ₱15 | Extra Chicharon ₱15 | Puto ₱20 | Pandesai ₱15</p>
-        </article>
-      </div>
+      <div id="menu-cards" class="cards-grid"></div>
     </section>
 
     <section id="story" class="section section-white">
       <div class="history-content">
         <div class="story-text">
           <span class="section-label">Our History</span>
-          <h2>From a small pushcart to a La Paz icon</h2>
-          <p>Bar-oy is simply meatballs dipped in a homemade sauce which, in 1920, gave Domingo Lorada, then 21 years old, the idea of combining it into a tasty dish. Thereafter, Inggo’s Batchoy was sold along the sidewalk of Luna Street in La Paz.</p>
-          <p>It consists of a flavorful hot broth poured over a combination of noodles called miki, with chopped cooked beef, pork, and entrails of pig.</p>
-          <p>Lorada continued selling his batchoy during World War II and later moved to the La Paz Market, where he improved its quality and taste. There is no doubt that La Paz became famous because of batchoy, now known not only locally but all over the Philippines.</p>
-          <p>Helpers eventually started putting up their own batchoy businesses, and others followed suit. However, Inggo’s Batchoy remains a well-visited stall inside the La Paz Market. Two of his five children continued to preserve the memory of Tatay Inggo: Adelaida L. Prado and Virgilia L. Guillergan (Mujeres Notes Special Issue, December 2, 1954).</p>
-          <p>In 1984, the Iloilo Chamber of Commerce and Industry and the Real Estate Builders and Subdivision Owners Association awarded a trophy to Domingo Lorada as an Outstanding Pioneer in Batchoy Food Products.</p>
-          <p>Presently, Inggo’s Original La Paz Batchoy Since 1920 is located at Magsaysay Village, La Paz, Iloilo City (at the back of Iloilo Sports Complex), under the management of Raul L. Guillergan, the first grandson of Domingo and son of Virgilia, his youngest child.</p>
-          <p>Inggo’s serves three varieties of batchoy: miki, miswa, and bihon, best paired with puto or bread.</p>
+          <h2 id="story-title">From a small pushcart to a La Paz icon</h2>
+          <div id="story-paragraphs"></div>
         </div>
         <div class="history-visual">
           <div class="award-card">
@@ -146,10 +118,45 @@
       <p>Level 2, Foodcourt, SM Central Market, Iloilo City, Philippines</p>
       <p>RGCJ+V3W, Roosevelt Street, Santa Barbara, Iloilo</p>
       <p>8:00 AM - 8:00 PM</p>
-      <p><a href="tel:+63331239876">(033) 123-9876</a></p>
-      <p><a href="mailto:inggosbatchoy@example.com">inggosbatchoy@example.com</a></p>
-      <p><a href="https://inggosbatchoy.com">inggosbatchoy.com</a></p>
+      <p><a href="tel:0952 449 1910">0952 449 1910</a></p>
+      <p><a href="mailto:inggosbatchoyofficial@gmail.com">inggosbatchoyofficial@gmail.com</a></p>
     </div>
   </footer>
+
+  <script>
+    async function loadContent() {
+      try {
+        const response = await fetch('/api/content');
+        const data = await response.json();
+
+        document.getElementById('story-title').textContent = data.storyTitle || 'Our story';
+        const paragraphs = document.getElementById('story-paragraphs');
+        paragraphs.innerHTML = '';
+        (data.storyParagraphs || []).forEach((paragraph) => {
+          const p = document.createElement('p');
+          p.textContent = paragraph;
+          paragraphs.appendChild(p);
+        });
+
+        const menuCards = document.getElementById('menu-cards');
+        menuCards.innerHTML = '';
+        (data.menuItems || []).forEach((item) => {
+          const article = document.createElement('article');
+          article.className = 'menu-card';
+          article.innerHTML = `
+            <span class="card-tag">${item.tag || 'Menu'}</span>
+            <h3>${item.title || 'Item'}</h3>
+            <p>${item.description || ''}</p>
+            ${item.price ? `<p style="margin: 0.8rem 0 0; font-size: 0.9rem;">${item.price}</p>` : ''}
+          `;
+          menuCards.appendChild(article);
+        });
+      } catch (error) {
+        console.error('Unable to load content', error);
+      }
+    }
+
+    loadContent();
+  </script>
 </body>
 </html>
