@@ -10,8 +10,11 @@ DEFAULT_CONTENT = {
     'storyTitle': "From a small pushcart to a La Paz icon",
     'storyParagraphs': [
         "Bar-oy is simply meatballs dipped in a homemade sauce which, in 1920, gave Domingo Lorada, then 21 years old, the idea of combining it into a tasty dish. Thereafter, Inggo’s Batchoy was sold along the sidewalk of Luna Street in La Paz.",
-        "It consists of a flavorful hot broth poured over a combination of noodles called miki, with chopped cooked beef, pork, and entrails of pig.",
-        "Lorada continued selling his batchoy during World War II and later moved to the La Paz Market, where he improved its quality and taste. There is no doubt that La Paz became famous because of batchoy, now known not only locally but all over the Philippines."
+        "Lorada continued selling his batchoy during World War II and later moved to the La Paz Market, where he improved its quality and taste. There is no doubt that La Paz became famous because of batchoy, now known not only locally but all over the Philippines.",
+        "Helpers eventually started putting up their own batchoy businesses, and others followed suit. However, Inggo’s Batchoy remains a well-visited stall inside the La Paz Market. Two of his five children continued to preserve the memory of Tatay Inggo: Adelaida L. Prado and Virgilia L. Guillergan (Mujeres Notes Special Issue, December 2, 1954).",
+        "In 1984, the Iloilo Chamber of Commerce and Industry and the Real Estate Builders and Subdivision Owners Association awarded a trophy to Domingo Lorada as an Outstanding Pioneer in Batchoy Food Products.",
+        "Presently, Inggo’s Original La Paz Batchoy Since 1920 is located at Magsaysay Village, La Paz, Iloilo City (at the back of Iloilo Sports Complex), under the management of Raul L. Guillergan, the first grandson of Domingo and son of Virgilia, his youngest child.",
+        "Inggo’s serves three varieties of batchoy: miki, miswa, and bihon, best paired with puto or bread."
     ],
     'menuItems': [
         {
