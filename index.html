@@ -14,7 +14,7 @@
     <div class="top-bar">
       <div class="brand">
         <img src="img2.png" alt="Inggo's Batchoy Logo" class="logo-img">
-        Inggo's Batchoy
+        Inggo's Lapaz Batchoy
       </div>
       <nav class="nav-menu">
         <a href="#home">Home</a>
@@ -26,7 +26,7 @@
 
     <section id="home" class="hero">
       <div class="hero-copy">
-        <h1>Inggo's Batchoy</h1>
+        <h1>Inggo's Lapaz Batchoy</h1>
         <p class="hero-text2">Ang ginsuguran, where it all began</p>
         <p class="hero-text">Since 1920, every bowl has carried the warmth of home and the pride of generations.</p>
         <div class="hero-actions">
@@ -37,15 +37,16 @@
   </header>
 
   <main>
-    <section id="menu" class="section section-dark">
+    <section id="menu" class="section section-dark reveal">
       <div class="section-intro">
         <span class="section-label">Menu</span>
         <h2>Featured Bowls</h2>
       </div>
+      <div id="menu-tables" class="price-tables-grid"></div>
       <div id="menu-cards" class="cards-grid"></div>
     </section>
 
-    <section id="story" class="section section-white">
+    <section id="story" class="section section-white reveal">
       <div class="history-content">
         <div class="story-text">
           <span class="section-label">Our History</span>
@@ -75,7 +76,7 @@
       </div>
     </section>
 
-    <section id="pioneers" class="section section-dark">
+    <section id="pioneers" class="section section-dark reveal">
       <div class="pioneers-section">
         <div class="section-intro pioneers-intro">
           <span class="section-label">Our Pioneers</span>
@@ -83,7 +84,7 @@
         </div>
 
         <div class="pioneer-avatars">
-          <article class="pioneer-portrait">
+          <article class="pioneer-portrait reveal">
             <div class="portrait-image-wrap">
               <img src="i1.png" alt="Domingo Lozada" />
             </div>
@@ -92,7 +93,7 @@
             <p>Outstanding Pioneer in Batchoy Products and the original creator of Inggo’s Batchoy.</p>
           </article>
 
-          <article class="pioneer-portrait">
+          <article class="pioneer-portrait reveal">
             <div class="portrait-image-wrap">
               <img src="i2.png" alt="Adelaida Lozada Prado" />
             </div>
@@ -101,7 +102,7 @@
             <p>Helped preserve the family legacy and keep the original La Paz Batchoy recipe alive.</p>
           </article>
 
-          <article class="pioneer-portrait">
+          <article class="pioneer-portrait reveal">
             <div class="portrait-image-wrap">
               <img src="i3.png" alt="Rene Buenafe Lozada" />
             </div>
@@ -113,7 +114,7 @@
       </div>
     </section>
 
-    <section id="order" class="section section-dark section-order">
+    <section id="order" class="section section-dark section-order reveal">
       <div class="order-panel">
         <div>
           <span class="section-label">Order</span>
@@ -157,27 +158,156 @@
         'Presently, Inggo’s Original La Paz Batchoy Since 1920 is located at Magsaysay Village, La Paz, Iloilo City (at the back of Iloilo Sports Complex), under the management of Raul L. Guillergan, the first grandson of Domingo and son of Virgilia, his youngest child.',
         'Inggo’s serves three varieties of batchoy: miki, miswa, and bihon, best paired with puto or bread.'
       ],
-      menuItems: [
+      menuTables: [
         {
           tag: 'Signature',
           title: 'Pork Batchoy',
-          description: 'Meko/Miswa/Biho/Sotanghon',
-          price: 'Special ₱80 | Super ₱100 | Extra ₱120 | Grande ₱140'
+          columns: ['Meke', 'Miswa', 'Bihon', 'Sotanghon'],
+          rows: [
+            { label: 'Special', prices: [125, 110, 120, 120] },
+            { label: 'Super', prices: [135, 150, 135, 135] },
+            { label: 'Extra', prices: [150, 140, 140, 140] }
+          ]
         },
         {
-          tag: 'Premium',
+          tag: 'Signature',
           title: 'Beef Batchoy',
-          description: 'Meko/Miswa/Biho/Sotanghon',
-          price: 'Special ₱100 | Super ₱120 | Extra ₱140 | Grande ₱150'
+          columns: ['Meke', 'Miswa', 'Bihon', 'Sotanghon'],
+          rows: [
+            { label: 'Special', prices: [155, 155, 155, 150] },
+            { label: 'Super', prices: [200, 155, 155, 155] },
+            { label: 'Extra', prices: [205, 205, 205, 205] }
+          ]
+        }
+      ],
+      menuItems: [
+        {
+          tag: 'Add-Ons',
+          title: 'Egg',
+          description: '',
+          price: '₱25'
         },
         {
           tag: 'Add-Ons',
-          title: 'Extra Toppings',
-          description: 'Fresh Egg ₱15 | Extra Garlic ₱15 | Extra Chicharon ₱15 | Puto ₱20 | Pandesai ₱15',
-          price: ''
+          title: 'Sibuyas Dahon',
+          description: '',
+          price: '₱15'
+        },
+        {
+          tag: 'Add-Ons',
+          title: 'Fried Garlic',
+          description: '',
+          price: '₱15'
+        },
+        {
+          tag: 'Add-Ons',
+          title: 'Chicharon',
+          description: '',
+          price: '₱10'
+        },
+        {
+          tag: 'Side Dish',
+          title: 'Puto',
+          description: '',
+          price: '₱40'
+        },
+        {
+          tag: 'Side Dish',
+          title: 'Tokwat Baboy',
+          description: '',
+          price: '₱120'
+        },
+        {
+          tag: 'Side Dish',
+          title: 'Lumpia Shanghai (6)',
+          description: '',
+          price: '₱65'
+        },
+        {
+          tag: 'Side Dish',
+          title: 'Boil Egg / Fresh Egg',
+          description: '',
+          price: '₱25'
+        },
+        {
+          tag: 'Combo',
+          title: 'Batchoy + Puto',
+          description: 'Most Popular',
+          price: '₱85'
+        },
+        {
+          tag: 'Combo',
+          title: 'Batchoy + Tokwat',
+          description: 'Full Meat',
+          price: '₱95'
+        },
+        {
+          tag: 'Combo',
+          title: 'Batchoy + Lumpia',
+          description: 'Good Profit',
+          price: '₱155'
+        },
+        {
+          tag: 'Combo',
+          title: 'Batchoy + Pandesal',
+          description: 'Budget-Friendly',
+          price: '₱125'
         }
       ]
     };
+
+    function renderMenuTables(data) {
+      const wrap = document.getElementById('menu-tables');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+
+      (data.menuTables || []).forEach((table) => {
+        const card = document.createElement('div');
+        card.className = 'price-table-card reveal';
+
+        const heading = document.createElement('div');
+        heading.className = 'price-table-heading';
+        heading.innerHTML = `
+          <span class="card-tag">${table.tag || ''}</span>
+          <h3>${table.title}</h3>
+        `;
+        card.appendChild(heading);
+
+        const grid = document.createElement('div');
+        grid.className = 'price-grid';
+        grid.style.setProperty('--cols', table.columns.length);
+
+        const cornerCell = document.createElement('div');
+        cornerCell.className = 'price-grid-cell price-grid-corner';
+        grid.appendChild(cornerCell);
+
+        table.columns.forEach((col) => {
+          const headCell = document.createElement('div');
+          headCell.className = 'price-grid-cell price-grid-colhead';
+          headCell.textContent = col;
+          grid.appendChild(headCell);
+        });
+
+        table.rows.forEach((row, rowIndex) => {
+          const isLastRow = rowIndex === table.rows.length - 1;
+
+          const rowHead = document.createElement('div');
+          rowHead.className = 'price-grid-cell price-grid-rowhead' + (isLastRow ? ' is-last-row' : '');
+          rowHead.textContent = row.label;
+          grid.appendChild(rowHead);
+
+          row.prices.forEach((price) => {
+            const cell = document.createElement('div');
+            cell.className = 'price-grid-cell price-grid-price' + (isLastRow ? ' is-last-row' : '');
+            cell.textContent = '₱' + price;
+            grid.appendChild(cell);
+          });
+        });
+
+        card.appendChild(grid);
+        wrap.appendChild(card);
+      });
+    }
 
     function renderContent(data) {
       document.getElementById('story-title').textContent = data.storyTitle || 'Our story';
@@ -190,23 +320,76 @@
         paragraphs.appendChild(p);
       });
 
+      renderMenuTables(data);
+
       const menuCards = document.getElementById('menu-cards');
       menuCards.innerHTML = '';
+      
+      let currentTag = '';
+      const grouped = {};
+      
       (data.menuItems || []).forEach((item) => {
-        const article = document.createElement('article');
-        article.className = 'menu-card';
-        article.innerHTML = `
-          <span class="card-tag">${item.tag || 'Menu'}</span>
-          <h3>${item.title || 'Item'}</h3>
-          <p>${item.description || ''}</p>
-          ${item.price ? `<p style="margin: 0.8rem 0 0; font-size: 0.9rem;">${item.price}</p>` : ''}
-        `;
-        menuCards.appendChild(article);
+        if (!grouped[item.tag]) {
+          grouped[item.tag] = [];
+        }
+        grouped[item.tag].push(item);
+      });
+      
+      Object.entries(grouped).forEach(([tag, items]) => {
+        const section = document.createElement('div');
+        section.className = 'menu-section';
+        
+        const sectionTitle = document.createElement('h3');
+        sectionTitle.className = 'menu-section-title';
+        sectionTitle.textContent = tag;
+        section.appendChild(sectionTitle);
+        
+        const itemsList = document.createElement('div');
+        itemsList.className = 'menu-items-list';
+        
+        items.forEach((item) => {
+          const itemRow = document.createElement('div');
+          itemRow.className = 'menu-item-row';
+          itemRow.innerHTML = `
+            <div class="menu-item-info">
+              <span class="menu-item-name">${item.title || 'Item'}</span>
+              ${item.description ? `<span class="menu-item-desc">${item.description}</span>` : ''}
+            </div>
+            <div class="menu-item-price">${item.price || ''}</div>
+          `;
+          itemsList.appendChild(itemRow);
+        });
+        
+        section.appendChild(itemsList);
+        menuCards.appendChild(section);
       });
     }
 
     async function loadContent() {
       renderContent(fallbackContent);
+      initScrollReveal();
+    }
+
+    function initScrollReveal() {
+      const revealEls = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -60px 0px'
+      });
+
+      revealEls.forEach((el) => observer.observe(el));
     }
 
     loadContent();
