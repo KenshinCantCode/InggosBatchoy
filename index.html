@@ -54,11 +54,21 @@
         </div>
         <div class="history-visual">
           <div class="award-card">
-            <img src="img4.jpg" alt="Award Trophy" />
-            <div class="award-copy">
-              <span class="award-label">Presented to</span>
-              <h3>Domingo Lozada</h3>
-              <p>Outstanding Pioneer in Batchoy Food Products</p>
+            <div class="award-image-circle">
+              <img src="i1.png" alt="Award Trophy" />
+            </div>
+            <div class="award-section">
+              <div class="award-copy">
+                <span class="award-label">Presented to</span>
+                <h3>Domingo Lozada</h3>
+                <p>Outstanding Pioneer in Batchoy Food Products</p>
+              </div>
+              <div class="trophy-section">
+                <span class="trophy-label">1984 Award Trophy</span>
+                <div class="trophy-image-wrap">
+                  <img src="troph.png" alt="Trophy" />
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -66,27 +76,40 @@
     </section>
 
     <section id="pioneers" class="section section-dark">
-      <div class="pioneers-content">
-        <div class="pioneers-list">
+      <div class="pioneers-section">
+        <div class="section-intro pioneers-intro">
           <span class="section-label">Our Pioneers</span>
           <h2>Three generations of batchoy heritage</h2>
-          <article class="pioneer-card">
-            <span>1st Generation</span>
+        </div>
+
+        <div class="pioneer-avatars">
+          <article class="pioneer-portrait">
+            <div class="portrait-image-wrap">
+              <img src="i1.png" alt="Domingo Lozada" />
+            </div>
+            <span class="portrait-generation">1st Generation</span>
             <h3>Domingo Lozada</h3>
             <p>Outstanding Pioneer in Batchoy Products and the original creator of Inggo’s Batchoy.</p>
           </article>
-          <article class="pioneer-card">
-            <span>2nd Generation</span>
+
+          <article class="pioneer-portrait">
+            <div class="portrait-image-wrap">
+              <img src="i2.png" alt="Adelaida Lozada Prado" />
+            </div>
+            <span class="portrait-generation">2nd Generation</span>
             <h3>Adelaida Lozada Prado</h3>
             <p>Helped preserve the family legacy and keep the original La Paz Batchoy recipe alive.</p>
           </article>
-          <article class="pioneer-card">
-            <span>3rd Generation</span>
+
+          <article class="pioneer-portrait">
+            <div class="portrait-image-wrap">
+              <img src="i3.png" alt="Rene Buenafe Lozada" />
+            </div>
+            <span class="portrait-generation">3rd Generation</span>
             <h3>Rene Buenafe Lozada</h3>
             <p>Continues the family’s batchoy tradition and shares the story of Inggo’s with new customers.</p>
           </article>
         </div>
-        <div class="pioneers-visual"></div>
       </div>
     </section>
 
@@ -183,15 +206,7 @@
     }
 
     async function loadContent() {
-      try {
-        const response = await fetch('/api/content', { cache: 'no-store' });
-        if (!response.ok) throw new Error('backend unavailable');
-        const data = await response.json();
-        renderContent(data);
-      } catch (error) {
-        console.warn('Using fallback content:', error);
-        renderContent(fallbackContent);
-      }
+      renderContent(fallbackContent);
     }
 
     loadContent();
